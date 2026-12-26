@@ -1,3 +1,4 @@
+
 /**
  * فایل داده‌های قابل ویرایش برنامه EMERGENCE
  * برای اتصال لینک واقعی ثبت‌نام، مقدار REGISTRATION_URL را با آدرس نهایی جایگزین کنید.
@@ -17,19 +18,11 @@ export const BRAND_ASSETS = {
   jaragheLogo: `${BASE}assets/brand/jaraghe-logo.png`,
   pishgamanLogo: `${BASE}assets/brand/pishgaman-logo.png`,
 
-  emergenceLetters: [
-    `${BASE}assets/brand/letters/letter-0.png`,
-    `${BASE}assets/brand/letters/letter-1.png`,
-    `${BASE}assets/brand/letters/letter-2.png`,
-    `${BASE}assets/brand/letters/letter-3.png`,
-    `${BASE}assets/brand/letters/letter-4.png`,
-    `${BASE}assets/brand/letters/letter-5.png`,
-    `${BASE}assets/brand/letters/letter-6.png`,
-    `${BASE}assets/brand/letters/letter-7.png`,
-    `${BASE}assets/brand/letters/letter-8.png`,
-  ],
+  emergenceLetters: Array.from(
+    { length: 9 },
+    (_, i) => `${BASE}assets/brand/letters/letter-${i}.png`
+  ),
 };
-
 
 export const CONTACT_PLACEHOLDERS = {
   website: 'آدرس وب‌سایت — [در انتظار ثبت]',
