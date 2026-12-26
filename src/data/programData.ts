@@ -37,7 +37,7 @@ export const HERO_COPY = {
   sloganImpact: 'IMPACT.',
   headline: 'از یادگیری تا خلق اثر در سلامت',
   subtitle:
-    'یک تجربه فشرده و عملی برای نسل جدید کارآفرینان و مدیران حوزه سلامت؛ از شناخت مسئله و شکل‌دادن ایده تا توسعه پروژه و ارتباط با فعالان واقعی اکوسیستم سلامت.',
+    'بستری برای رشد، شبکه‌سازی و اثرگذاری استعدادهای کارآفرینی و مدیریت سلامت ایران ',
   primaryCta: 'ثبت‌نام و درخواست ورود',
   secondaryCta: 'آشنایی با مسیر برنامه',
   weeklyCommitment: '۱۲ تا ۱۵ ساعت در هفته',
@@ -45,18 +45,36 @@ export const HERO_COPY = {
 
 export const HERO_COMPACT_FACTS = [
   { label: 'مدت برنامه', value: '۲ ماه', accent: 'green' as const },
-  { label: 'نحوه برگزاری', value: 'کاملاً آنلاین', accent: 'blue' as const },
+  { label: 'نحوه برگزاری', value: 'آنلاین - از سراسر ایران', accent: 'blue' as const },
   { label: 'افتتاحیه برنامه', value: '۱ اسفند', accent: 'orange' as const },
   { label: 'تعهد زمانی هفتگی', value: '۱۲ تا ۱۵ ساعت', accent: 'green' as const },
 ];
 
-export const NAV_LINKS = [
-  { label: 'درباره', href: '#about' },
-  { label: 'مسیر', href: '#roadmap' },
-  { label: 'مدرسان', href: '#instructors' },
-  { label: 'منتورها', href: '#mentors' },
-  { label: 'سوالات', href: '#faq' },
+export type PageKey = 'home' | 'contributors';
+
+export interface NavLinkItem {
+  label: string;
+  href: string;
+  /** True when linking to a standalone separate HTML page instead of an in-page section */
+  isPage?: boolean;
+  pageKey?: Exclude<PageKey, 'home'>;
+}
+
+export const NAV_LINKS: NavLinkItem[] = [
+  { label: 'درباره برنامه', href: '#about-event' },
+  { label: 'نقشه راه', href: '#roadmap' },
+  { label: 'همراهان', href: '#companions' },
+  { label: 'سوالات متداول', href: '#faq' },
+  { label: 'مشارکت‌کنندگان', href: './contributors.html', isPage: true, pageKey: 'contributors' },
+  { label: 'درباره ما', href: '#about-us' },
 ];
+
+export function resolveNavHref(link: NavLinkItem, currentPage: PageKey): string {
+  if (link.isPage) {
+    return link.href;
+  }
+  return currentPage === 'home' ? link.href : `./${link.href}`;
+}
 
 export interface ProgramFact {
   value: string;
@@ -81,10 +99,10 @@ export const PROGRAM_FACTS: ProgramFact[] = [
     accent: 'green',
   },
   {
-    value: 'کاملاً آنلاین',
+    value: 'هیبریدی',
     label: 'نحوه برگزاری',
     badge: 'انعطاف‌پذیر',
-    detail: 'جلسات زنده، کارگاه‌های عملی و تعاملی',
+    detail: 'دوره آنلاین - میزبانی از برگزیدگان به صورت حضوری',
     icon: 'online',
     accent: 'blue',
   },
@@ -99,7 +117,7 @@ export const PROGRAM_FACTS: ProgramFact[] = [
   {
     value: '۱۰ فرصت',
     label: 'فرصت کارآموزی',
-    badge: 'فرصت ویژه',
+    badge: 'فرصتی برای برگزیدگان',
     detail: 'برای افراد منتخب در شرکت‌های پیشرو حوزه سلامت',
     icon: 'internship',
     accent: 'orange',
@@ -303,6 +321,127 @@ export const MENTORS: PersonProfile[] = [
     professionalTitle: 'نقش حرفه‌ای و حوزه منتورینگ — [قابل ویرایش]',
     bio: 'معرفی کوتاه منتور در زمینه آماده‌سازی ارائه نهایی، ارزیابی پروژه‌ها و مسیرهای رشد پس از دوره. [متن قابل جایگزینی با بیوگرافی رسمی]',
     experience: 'تجربه مرتبط در ارزیابی طرح‌ها و اکوسیستم سرمایه‌گذاری — [قابل ویرایش]',
+  },
+];
+
+/**
+ * لیست ادغام‌شده همراهان (مدرسان و منتورها در یک سکشن واحد)
+ */
+export const COMPANIONS: PersonProfile[] = [...INSTRUCTORS, ...MENTORS];
+
+export interface ContributorPerson {
+  id: string;
+  fullName: string;
+  role: string;
+  description: string;
+  group: 'core' | 'product' | 'content';
+}
+
+export interface ContributorOrganization {
+  id: string;
+  name: string;
+  collaborationType: string;
+  description: string;
+  logoSrc?: string;
+  logoAlt?: string;
+  accent: 'orange' | 'blue' | 'green';
+}
+
+/**
+ * افراد مشارکت‌کننده در ساخت و اجرای EMERGENCE — قابل ویرایش
+ * هیچ نام ساختگی درج نشده است؛ جایگاه‌ها آماده جایگزینی با اطلاعات نهایی هستند.
+ */
+export const CONTRIBUTORS_INDIVIDUALS: ContributorPerson[] = [
+  {
+    id: 'contrib-1',
+    fullName: 'نام و نام خانوادگی همکار اول',
+    role: 'طراحی و توسعه وب‌سایت — [قابل ویرایش]',
+    description:
+      'مشارکت در پیاده‌سازی رابط کاربری، ساختار فنی صفحات و تجربه کاربری پلتفرم معرفی برنامه.',
+    group: 'product',
+  },
+  {
+    id: 'contrib-2',
+    fullName: 'نام و نام خانوادگی همکار دوم',
+    role: 'طراحی هویت بصری و گرافیک — [قابل ویرایش]',
+    description:
+      'مشارکت در طراحی زبان بصری، المان‌های گرافیکی و هماهنگی هویت برند EMERGENCE.',
+    group: 'product',
+  },
+  {
+    id: 'contrib-3',
+    fullName: 'نام و نام خانوادگی همکار سوم',
+    role: 'راهبری محتوا و تدوین سرفصل‌ها — [قابل ویرایش]',
+    description:
+      'مشارکت در ساختاردهی نقشه راه هشت‌هفته‌ای، نگارش محتوای آموزشی و تدوین روایت برنامه.',
+    group: 'content',
+  },
+  {
+    id: 'contrib-4',
+    fullName: 'نام و نام خانوادگی همکار چهارم',
+    role: 'هماهنگی اجرایی و ارتباط با اکوسیستم — [قابل ویرایش]',
+    description:
+      'مشارکت در برنامه‌ریزی اجرایی، ارتباط با همراهان برنامه و هماهنگی جلسات و رویدادها.',
+    group: 'core',
+  },
+  {
+    id: 'contrib-5',
+    fullName: 'نام و نام خانوادگی همکار پنجم',
+    role: 'پشتیبانی علمی و ارزیابی — [قابل ویرایش]',
+    description:
+      'مشارکت در طراحی معیارهای ارزیابی شرکت‌کنندگان، منتورینگ اولیه و پایش کیفیت مسیر.',
+    group: 'core',
+  },
+  {
+    id: 'contrib-6',
+    fullName: 'نام و نام خانوادگی همکار ششم',
+    role: 'رسانه، اطلاع‌رسانی و روابط عمومی — [قابل ویرایش]',
+    description:
+      'مشارکت در معرفی رویداد در فضای دانشگاهی و اکوسیستم سلامت و ارتباط با مخاطبان.',
+    group: 'content',
+  },
+];
+
+/**
+ * مجموعه‌ها، سازمان‌ها و تیم‌های همراه — قابل ویرایش
+ * برای مجموعه‌های جدید، مسیر لوگو را در `logoSrc` قرار دهید.
+ */
+export const CONTRIBUTORS_ORGANIZATIONS: ContributorOrganization[] = [
+  {
+    id: 'org-jaraghe',
+    name: 'جرقه',
+    collaborationType: 'برگزارکننده همکار و طراحی علمی برنامه',
+    description:
+      'همکاری مشترک در طراحی مسیر آموزشی، شکل‌دهی به تجربه یادگیری عملی و راهبری جامعه مخاطبان کارآفرینی سلامت.',
+    logoSrc: BRAND_ASSETS.jaragheLogo,
+    logoAlt: 'لوگوی رسمی جرقه',
+    accent: 'orange',
+  },
+  {
+    id: 'org-pishgaman',
+    name: 'پیشگامان سلامت',
+    collaborationType: 'برگزارکننده همکار، حامی اصلی و تأمین بورسیه',
+    description:
+      'همراهی در تأمین بخش عمده هزینه‌های برگزاری دوره، ارائه بورسیه برای استعدادهای منتخب و اتصال به فرصت‌های واقعی صنعت سلامت.',
+    logoSrc: BRAND_ASSETS.pishgamanLogo,
+    logoAlt: 'لوگوی رسمی پیشگامان سلامت',
+    accent: 'blue',
+  },
+  {
+    id: 'org-partner-1',
+    name: 'نام مجموعه یا سازمان همکار — [قابل ویرایش]',
+    collaborationType: 'حامی علمی / میزبان کارآموزی',
+    description:
+      'توضیح کوتاه درباره نوع همکاری، ظرفیت یا نقش این مجموعه در همراهی با شرکت‌کنندگان و تیم‌های برنامه.',
+    accent: 'green',
+  },
+  {
+    id: 'org-partner-2',
+    name: 'نام تیم یا نهاد رسانه‌ای همراه — [قابل ویرایش]',
+    collaborationType: 'همراه رسانه‌ای / شبکه دانشگاهی',
+    description:
+      'توضیح کوتاه درباره نقش این تیم یا مجموعه در معرفی برنامه و گسترش ارتباط با استعدادهای سراسر کشور.',
+    accent: 'green',
   },
 ];
 

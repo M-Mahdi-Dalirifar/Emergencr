@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProgramFactsAndAbout } from './components/ProgramFactsAndAbout';
@@ -9,10 +9,24 @@ import { PeopleStickySection } from './components/PeopleStickySection';
 import { CommitmentsAndApply } from './components/CommitmentsAndApply';
 import { FaqAndFooter } from './components/FaqAndFooter';
 import { RegistrationModal } from './components/RegistrationModal';
-import { INSTRUCTORS, MENTORS, REGISTRATION_URL } from './data/programData';
+import { COMPANIONS, REGISTRATION_URL } from './data/programData';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
+
+  // Smoothly scroll to hash target when arriving from standalone pages (e.g. ./#about-event)
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash.length <= 1) return;
+    const targetId = hash.slice(1);
+    const rafId = requestAnimationFrame(() => {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   const handleRegisterClick = () => {
     if (REGISTRATION_URL) {
@@ -24,7 +38,7 @@ export default function App() {
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#FFFBE7] text-[#253E28] font-fa-body">
-      <Navbar onRegisterClick={handleRegisterClick} />
+      <Navbar currentPage="home" onRegisterClick={handleRegisterClick} />
 
       <main>
         <HeroSection onRegisterClick={handleRegisterClick} />
@@ -38,19 +52,10 @@ export default function App() {
         <OutcomesSection />
 
         <PeopleStickySection
-          id="instructors"
-          sectionTitle="مدرسان"
-          sectionKicker="یادگیری و دانش"
-          profiles={INSTRUCTORS}
-          variant="instructor"
-        />
-
-        <PeopleStickySection
-          id="mentors"
-          sectionTitle="منتورها"
-          sectionKicker="تجربه حرفه‌ای و ارتباط با اکوسیستم"
-          profiles={MENTORS}
-          variant="mentor"
+          id="companions"
+          sectionTitle="همراهان"
+          sectionKicker="مدرسان و منتورهای برنامه"
+          profiles={COMPANIONS}
         />
 
         <CommitmentsAndApply />

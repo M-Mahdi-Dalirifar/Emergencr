@@ -6,6 +6,7 @@ import {
   FAQ_ITEMS,
   HERO_COPY,
   NAV_LINKS,
+  resolveNavHref,
 } from '../data/programData';
 
 interface FaqAndFooterProps {
@@ -20,7 +21,7 @@ export function FaqAndFooter({ onRegisterClick }: FaqAndFooterProps) {
       {/* K. FAQ Accordion */}
       <section
         id="faq"
-        className="w-full bg-[#FFFBE7] border-b border-[#253E28]/15 py-20 sm:py-24 lg:py-32"
+        className="scroll-mt-16 w-full bg-[#FFFBE7] border-b border-[#253E28]/15 py-20 sm:py-24 lg:py-32"
       >
         <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-12">
           <div className="pb-10 border-b border-[#253E28]/15">
@@ -142,7 +143,10 @@ export function FaqAndFooter({ onRegisterClick }: FaqAndFooterProps) {
       </section>
 
       {/* Footer with official EMERGENCE E symbol and both official organizer logos */}
-      <footer className="w-full bg-[#1b2f1d] text-[#FFFBE7]/80 border-t border-[#FFFBE7]/12">
+      <footer
+        id="about-us"
+        className="scroll-mt-16 w-full bg-[#1b2f1d] text-[#FFFBE7]/80 border-t border-[#FFFBE7]/12"
+      >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#FFFBE7]/12">
             {/* Brand identity */}
@@ -190,8 +194,8 @@ export function FaqAndFooter({ onRegisterClick }: FaqAndFooterProps) {
               <p className="text-xs font-semibold text-[#FFFBE7]/45 mb-1">دسترسی سریع</p>
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.href}
-                  href={link.href}
+                  key={link.label}
+                  href={resolveNavHref(link, 'home')}
                   className="text-[#FFFBE7]/78 hover:text-[#FF5A36] transition-colors w-fit"
                 >
                   {link.label}

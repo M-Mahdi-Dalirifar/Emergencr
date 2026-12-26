@@ -1,3 +1,10 @@
+import w1MindsetImg from '../assets/images/roadmap_w1_mindset_1798268148239.jpg';
+import w2TeamImg from '../assets/images/roadmap_w2_team_1798268148967.jpg';
+import w3ValidationImg from '../assets/images/roadmap_w3_validation_1798268149834.jpg';
+import w4BusinessImg from '../assets/images/roadmap_w4_business_1798268149209.jpg';
+import w5MvpImg from '../assets/images/roadmap_w5_mvp_1798268151206.jpg';
+import w6MarketImg from '../assets/images/roadmap_w6_market_1798268150281.jpg';
+
 interface RoadmapWeekArtworkProps {
   week: number;
   title: string;
@@ -5,12 +12,12 @@ interface RoadmapWeekArtworkProps {
 }
 
 const WEEK_IMAGES: Record<number, string> = {
-  1: '/src/assets/images/roadmap_w1_mindset_1798268148239.jpg',
-  2: '/src/assets/images/roadmap_w2_team_1798268148967.jpg',
-  3: '/src/assets/images/roadmap_w3_validation_1798268149834.jpg',
-  4: '/src/assets/images/roadmap_w5_mvp_1798268151206.jpg',
-  5: '/src/assets/images/roadmap_w4_business_1798268149209.jpg',
-  6: '/src/assets/images/roadmap_w6_market_1798268150281.jpg',
+  1: w1MindsetImg,
+  2: w2TeamImg,
+  3: w3ValidationImg,
+  4: w5MvpImg,
+  5: w4BusinessImg,
+  6: w6MarketImg,
 };
 
 /**

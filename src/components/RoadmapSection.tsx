@@ -11,12 +11,12 @@ import {
 } from 'lucide-react';
 import { ROADMAP_WEEKS, type RoadmapWeek } from '../data/programData';
 import { useScrollSlideshow } from '../hooks/useScrollSlideshow';
-import week1Img from '../assets/images/week1_problem_analysis_1798270413153.jpg';
-import week2Img from '../assets/images/week2_team_discovery_1798270414905.jpg';
-import week3Img from '../assets/images/week3_validation_interview_1798270415190.jpg';
+import week1Img from '../assets/images/week1_mindset_abstract_1798296361016.jpg';
+import week2Img from '../assets/images/week2_discovery_network_1798296359783.jpg';
+import week3Img from '../assets/images/week3_validation_biosensor_1798296361601.jpg';
 import week4Img from '../assets/images/week4_mvp_prototype_1798270416073.jpg';
 import week5Img from '../assets/images/week5_business_finance_1798270416343.jpg';
-import week6Img from '../assets/images/week6_market_launch_1798270416396.jpg';
+import week6Img from '../assets/images/week6_market_architecture_1798296361306.jpg';
 import week7Img from '../assets/images/week7_pitch_stage_1798270434544.jpg';
 import week8Img from '../assets/images/week8_next_chapter_1798270436552.jpg';
 
@@ -81,7 +81,7 @@ export function RoadmapSection() {
       id="roadmap"
       ref={containerRef}
       aria-label="مسیر هشت‌هفته‌ای برنامه"
-      className="relative w-full bg-gradient-to-b from-[#18291F] via-[#15251B] to-[#122118] text-[#FFFBE7] border-b border-[#FFFBE7]/10 min-h-[520vh]"
+      className="scroll-mt-16 relative w-full bg-gradient-to-b from-[#18291F] via-[#15251B] to-[#122118] text-[#FFFBE7] border-b border-[#FFFBE7]/10 min-h-[520vh]"
     >
       <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden flex flex-col">
         {/* Subtle faded checkered grid across the moss-green canvas */}

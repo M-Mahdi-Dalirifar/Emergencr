@@ -1,12 +1,19 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { BRAND_ASSETS, HERO_COPY, NAV_LINKS } from '../data/programData';
+import {
+  BRAND_ASSETS,
+  HERO_COPY,
+  NAV_LINKS,
+  resolveNavHref,
+  type PageKey,
+} from '../data/programData';
 
 interface NavbarProps {
   onRegisterClick: () => void;
+  currentPage?: PageKey;
 }
 
-export function Navbar({ onRegisterClick }: NavbarProps) {
+export function Navbar({ onRegisterClick, currentPage = 'home' }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -16,6 +23,8 @@ export function Navbar({ onRegisterClick }: NavbarProps) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const homeHref = currentPage === 'home' ? '#top' : './#top';
 
   return (
     <header
@@ -28,11 +37,11 @@ export function Navbar({ onRegisterClick }: NavbarProps) {
       {/* Top-right navigation area holds the official standalone E symbol */}
       <div
         dir="rtl"
-        className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-12"
+        className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-6 lg:gap-8 px-5 sm:px-8 lg:px-12"
       >
         {/* Top-right zone: official standalone E symbol */}
         <a
-          href="#top"
+          href={homeHref}
           aria-label="EMERGENCE — بازگشت به بالای صفحه"
           className="inline-flex items-center shrink-0 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A36] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBE7]"
         >
@@ -43,20 +52,30 @@ export function Navbar({ onRegisterClick }: NavbarProps) {
           />
         </a>
 
-        {/* Center zone: concise Persian navigation links */}
+        {/* Center zone: ordered RTL Persian navigation links */}
         <nav
           aria-label="منوی اصلی"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#253E28]/80"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#253E28]/80"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#253E28] transition-colors after:absolute after:right-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#FF5A36] after:transition-all after:duration-200 hover:after:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1679C5]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const href = resolveNavHref(link, currentPage);
+            const isActive = Boolean(link.pageKey && link.pageKey === currentPage);
+
+            return (
+              <a
+                key={link.label}
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors after:absolute after:right-0 after:bottom-0 after:h-[1.5px] after:bg-[#FF5A36] after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1679C5] ${
+                  isActive
+                    ? 'text-[#253E28] font-bold after:w-full'
+                    : 'hover:text-[#253E28] after:w-0 hover:after:w-full'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Left zone (RTL end): primary action + mobile menu button */}
@@ -80,23 +99,33 @@ export function Navbar({ onRegisterClick }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu (exact same order and links) */}
       {mobileOpen && (
         <div className="md:hidden border-t border-[#253E28]/12 bg-[#FFFBE7]">
           <nav
             aria-label="منوی موبایل"
             className="flex flex-col px-5 py-4 divide-y divide-[#253E28]/10"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-3.5 text-sm font-medium text-[#253E28] hover:text-[#FF5A36] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const href = resolveNavHref(link, currentPage);
+              const isActive = Boolean(link.pageKey && link.pageKey === currentPage);
+
+              return (
+                <a
+                  key={link.label}
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-3.5 text-sm transition-colors ${
+                    isActive
+                      ? 'font-bold text-[#FF5A36]'
+                      : 'font-medium text-[#253E28] hover:text-[#FF5A36]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <div className="pt-4">
               <button
                 type="button"
