@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emergence-orange: #FF5A36;
+  --color-emergence-green: #253E28;
+  --color-emergence-ivory: #FFFBE7;
+  --color-emergence-blue: #1679C5;
+
+  --font-fa: "Vazirmatn", "Estedad", "Peyda", system-ui, -apple-system, sans-serif;
+  --font-display-en: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --orange: #FF5A36;
+  --green: #253E28;
+  --ivory: #FFFBE7;
+  --blue: #1679C5;
+  --green-ink: #1b2f1d;
+  --ivory-soft: #f7f2da;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-fa);
+  background-color: var(--ivory);
+  color: var(--green);
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--green);
+  overflow-x: clip;
+  font-feature-settings: "ss01" on;
+}
+
+.font-en-display {
+  font-family: var(--font-display-en);
+}
+
+.font-fa-body {
+  font-family: var(--font-fa);
+}
+
+.tabular-nums-fa {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle archival editorial paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(37, 62, 40, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(22, 121, 197, 0.018) 1px, transparent 0);
+  background-size: 28px 28px, 56px 56px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Subtle medical calibration grid */
+.medical-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 62, 40, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 62, 40, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* =========================================================
+   Hero staggered wordmark + slogan sequence (deliberate pace)
+   1. EMERGENCE settles cleanly (0.05s – 0.85s)
+   2. Long pause -> "Turn your ambition into" (1.45s – 2.25s)
+   3. Second clear pause -> "IMPACT." (3.05s – 3.75s)
+   ========================================================= */
+@keyframes heroWordmarkReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: 0.06em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.04em;
+  }
+}
+
+@keyframes heroSloganLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroImpactReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroRuleDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes logoLetterDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-68px);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoFullSettle {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.anim-letter-drop {
+  animation: logoLetterDrop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-logo-complete {
+  animation: logoFullSettle 0.35s ease-out 1.55s both;
+}
+
+.anim-wordmark {
+  animation: heroWordmarkReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.anim-slogan-first {
+  animation: heroSloganLineReveal 0.82s cubic-bezier(0.16, 1, 0.3, 1) 1.65s both;
+}
+
+.anim-slogan-impact {
+  animation: heroImpactReveal 0.78s cubic-bezier(0.16, 1, 0.3, 1) 2.95s both;
+}
+
+.anim-slogan-rule {
+  transform-origin: left center;
+  animation: heroRuleDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) 3.15s both;
+}
+
+/* =========================================================
+   Medical Kinetic Visual Animations (compositor & SVG stroke)
+   ========================================================= */
+@keyframes ecgTrace {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes ecgTraceSlow {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.52;
+  }
+  84% {
+    opacity: 0.52;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRingExpand {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes orbitSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes medicalFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0) rotate(8deg);
+  }
+}
+
+@keyframes medicalFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes helixDrift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes nodeBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.95;
+  }
+}
+
+.anim-ecg-orange {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ecgTrace 4.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.anim-ecg-blue {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ecgTraceSlow 5.9s cubic-bezier(0.35, 0, 0.25, 1) 0.9s infinite;
+}
+
+.anim-ecg-top-a {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ecgTrace 5.4s cubic-bezier(0.35, 0, 0.25, 1) 0.5s infinite;
+}
+
+.anim-ecg-top-b {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ecgTraceSlow 6.4s cubic-bezier(0.35, 0, 0.25, 1) 1.6s infinite;
+}
+
+.anim-ecg-green {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ecgTraceSlow 7.6s cubic-bezier(0.35, 0, 0.25, 1) 2.1s infinite;
+}
+
+.anim-pulse-ring-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRingExpand 4.8s ease-out infinite;
+}
+
+.anim-pulse-ring-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRingExpand 4.8s ease-out 2.4s infinite;
+}
+
+.anim-orbit-slow {
+  transform-origin: center;
+  animation: orbitSpinSlow 36s linear infinite;
+}
+
+.anim-orbit-reverse {
+  transform-origin: center;
+  animation: orbitSpinReverse 48s linear infinite;
+}
+
+.anim-float-a {
+  animation: medicalFloatA 9s ease-in-out infinite;
+}
+
+.anim-float-b {
+  animation: medicalFloatB 11s ease-in-out infinite;
+}
+
+.anim-helix-drift {
+  animation: helixDrift 8.5s ease-in-out infinite;
+}
+
+.anim-scan-sweep {
+  animation: scanSweep 7s linear infinite;
+}
+
+.anim-node-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeBreath 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-letter-drop,
+  .anim-logo-complete,
+  .anim-wordmark,
+  .anim-slogan-first,
+  .anim-slogan-impact,
+  .anim-slogan-rule,
+  .anim-ecg-orange,
+  .anim-ecg-blue,
+  .anim-ecg-top-a,
+  .anim-ecg-top-b,
+  .anim-ecg-green,
+  .anim-pulse-ring-1,
+  .anim-pulse-ring-2,
+  .anim-orbit-slow,
+  .anim-orbit-reverse,
+  .anim-float-a,
+  .anim-float-b,
+  .anim-helix-drift,
+  .anim-scan-sweep,
+  .anim-node-breath {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

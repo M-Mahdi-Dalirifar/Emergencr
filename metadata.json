@@ -1,0 +1,6 @@
+{
+  "name": "EMERGENCE",
+  "description": "برنامه دوماهه کارآفرینی و مدیریت سلامت — همکاری مشترک جرقه و پیشگامان سلامت (JARAGHE × PNEXT)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
