@@ -7,24 +7,29 @@ export const REGISTRATION_URL: string | null = null;
 /**
  * مسیر لوگوهای رسمی بارگذاری‌شده
  */
+
+const BASE = import.meta.env.BASE_URL;
+
 export const BRAND_ASSETS = {
-  emergenceFull: '/assets/brand/emergence-full.png',
-  emergenceSymbolE: '/assets/brand/emergence-e.png',
-  emergenceFavicon: '/assets/brand/favicon-e.png',
-  jaragheLogo: '/assets/brand/jaraghe-logo.png',
-  pishgamanLogo: '/assets/brand/pishgaman-logo.png',
+  emergenceFull: `${BASE}assets/brand/emergence-full.png`,
+  emergenceSymbolE: `${BASE}assets/brand/emergence-e.png`,
+  emergenceFavicon: `${BASE}assets/brand/favicon-e.png`,
+  jaragheLogo: `${BASE}assets/brand/jaraghe-logo.png`,
+  pishgamanLogo: `${BASE}assets/brand/pishgaman-logo.png`,
+
   emergenceLetters: [
-    '/assets/brand/letters/letter-0.png', // E
-    '/assets/brand/letters/letter-1.png', // M
-    '/assets/brand/letters/letter-2.png', // E
-    '/assets/brand/letters/letter-3.png', // R
-    '/assets/brand/letters/letter-4.png', // G
-    '/assets/brand/letters/letter-5.png', // E
-    '/assets/brand/letters/letter-6.png', // N
-    '/assets/brand/letters/letter-7.png', // C
-    '/assets/brand/letters/letter-8.png', // E
+    `${BASE}assets/brand/letters/letter-0.png`,
+    `${BASE}assets/brand/letters/letter-1.png`,
+    `${BASE}assets/brand/letters/letter-2.png`,
+    `${BASE}assets/brand/letters/letter-3.png`,
+    `${BASE}assets/brand/letters/letter-4.png`,
+    `${BASE}assets/brand/letters/letter-5.png`,
+    `${BASE}assets/brand/letters/letter-6.png`,
+    `${BASE}assets/brand/letters/letter-7.png`,
+    `${BASE}assets/brand/letters/letter-8.png`,
   ],
 };
+
 
 export const CONTACT_PLACEHOLDERS = {
   website: 'آدرس وب‌سایت — [در انتظار ثبت]',
