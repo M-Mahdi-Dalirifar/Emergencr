@@ -246,7 +246,7 @@ export function ProgramFactsAndAbout() {
             <div className="lg:col-span-6 flex flex-col">
               <div className="relative w-full h-full min-h-[320px] sm:min-h-[400px] lg:min-h-[440px] overflow-hidden border border-[#253E28]/12 bg-[#f7f2da]">
                 <img
-                  src="/assets/aistudio/Gemini_Generated_Image__1_.jpg_____e2c13a03.jpg"
+                 src={`${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image__1_.jpg_____e2c13a03.jpg`}
                   alt="جلسه آنلاین و تعامل تیمی شرکت‌کنندگان برنامه"
                   className="h-full w-full object-cover object-[50%_38%]"
                 />
